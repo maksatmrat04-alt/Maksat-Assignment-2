@@ -5,7 +5,7 @@
 ## Student
 
 - Full name: Muratov Maksat
-- Group: **TODO**
+- Group: SE 2533
 - Last digit of student ID / variant: 9
 - Resource: `expenses`
 
