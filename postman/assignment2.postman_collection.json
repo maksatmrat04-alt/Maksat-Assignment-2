@@ -1,0 +1,19 @@
+{
+  "info": { "name": "Assignment 2 - Expenses API", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json" },
+  "variable": [{ "key": "baseUrl", "value": "http://localhost:3000" }, { "key": "expenseId", "value": "a4f430bc-e723-43cd-95c4-60106cb7c314" }],
+  "item": [
+    { "name": "GET API info", "request": { "method": "GET", "url": "{{baseUrl}}/" } },
+    { "name": "List expenses", "request": { "method": "GET", "url": "{{baseUrl}}/api/expenses" } },
+    { "name": "Filter expenses by category", "request": { "method": "GET", "url": "{{baseUrl}}/api/expenses?category=food" } },
+    { "name": "Get expense by ID", "request": { "method": "GET", "url": "{{baseUrl}}/api/expenses/{{expenseId}}" } },
+    { "name": "Create expense", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"description\": \"Lunch\",\n  \"amount\": 2500,\n  \"category\": \"food\",\n  \"date\": \"2026-12-20\"\n}" }, "url": "{{baseUrl}}/api/expenses" } },
+    { "name": "Update expense (PUT)", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"description\": \"Lunch\",\n  \"amount\": 2700,\n  \"category\": \"food\",\n  \"date\": \"2026-12-20\"\n}" }, "url": "{{baseUrl}}/api/expenses/{{expenseId}}" } },
+    { "name": "Update expense (PATCH)", "request": { "method": "PATCH", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"amount\": 2600\n}" }, "url": "{{baseUrl}}/api/expenses/{{expenseId}}" } },
+    { "name": "Delete expense", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/expenses/{{expenseId}}" } },
+    { "name": "Error - invalid JSON", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{ invalid json" }, "url": "{{baseUrl}}/api/expenses" } },
+    { "name": "Error - validation", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"description\": \"Lunch\",\n  \"amount\": -1,\n  \"category\": \"\",\n  \"date\": \"yesterday\"\n}" }, "url": "{{baseUrl}}/api/expenses" } },
+    { "name": "Error - record not found", "request": { "method": "GET", "url": "{{baseUrl}}/api/expenses/missing-id" } },
+    { "name": "Error - unsupported method", "request": { "method": "OPTIONS", "url": "{{baseUrl}}/api/expenses/{{expenseId}}" } },
+    { "name": "Error - unknown path", "request": { "method": "GET", "url": "{{baseUrl}}/unknown/path" } }
+  ]
+}
