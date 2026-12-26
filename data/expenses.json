@@ -1,0 +1,7 @@
+[
+  { "id": "a4f430bc-e723-43cd-95c4-60106cb7c314", "description": "Lunch", "amount": 2500, "category": "food", "date": "2026-12-20", "createdAt": "2026-12-20T08:00:00.000Z", "updatedAt": "2026-12-20T08:00:00.000Z" },
+  { "id": "1198bef0-62a5-4f80-afc3-60776e917459", "description": "Bus fare", "amount": 300, "category": "transport", "date": "2026-12-21", "createdAt": "2026-12-21T08:00:00.000Z", "updatedAt": "2026-12-21T08:00:00.000Z" },
+  { "id": "eaf4cc9c-f93f-4a77-b321-6f6163cba931", "description": "Notebook", "amount": 1200, "category": "education", "date": "2026-12-22", "createdAt": "2026-12-22T08:00:00.000Z", "updatedAt": "2026-12-22T08:00:00.000Z" },
+  { "id": "25b74123-664d-416d-8cf4-7397ca2224c2", "description": "Coffee", "amount": 900, "category": "food", "date": "2026-12-23", "createdAt": "2026-12-23T08:00:00.000Z", "updatedAt": "2026-12-23T08:00:00.000Z" },
+  { "id": "d05a8f0e-c7c6-4d54-8f5d-da5657116e2f", "description": "Phone bill", "amount": 4500, "category": "utilities", "date": "2026-12-24", "createdAt": "2026-12-24T08:00:00.000Z", "updatedAt": "2026-12-24T08:00:00.000Z" }
+]
