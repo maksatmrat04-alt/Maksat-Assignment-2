@@ -8,18 +8,18 @@ exports.list = async (req, res) => {
 exports.getById = async (req, res) => {
   const expense = await model.findById(req.params.id);
   if (!expense) return res.status(404).json({ error: { status: 404, message: 'Not found' } });
-  res.json(expense);
+  res.json({ data: expense });
 };
 
 exports.create = async (req, res) => {
   const expense = await model.create(req.body);
-  res.location(`/api/expenses/${expense.id}`).status(201).json(expense);
+  res.location(`/api/expenses/${expense.id}`).status(201).json({ data: expense });
 };
 
 exports.update = async (req, res) => {
   const expense = await model.update(req.params.id, req.body);
   if (!expense) return res.status(404).json({ error: { status: 404, message: 'Not found' } });
-  res.json(expense);
+  res.json({ data: expense });
 };
 
 exports.remove = async (req, res) => {

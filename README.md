@@ -25,13 +25,13 @@ The server uses `PORT` when set and otherwise listens on port `3000`.
 | --- | --- | --- |
 | GET | `/` | API information |
 | GET | `/api/expenses` | List records; optional case-insensitive `?category=food` filter |
-| GET | `/api/expenses/:id` | One record or 404 |
-| POST | `/api/expenses` | Create a record; 201 and `Location` header |
-| PUT | `/api/expenses/:id` | Update all mutable fields |
-| PATCH | `/api/expenses/:id` | Update supplied fields |
+| GET | `/api/expenses/:id` | `{ data: expense }` or 404 |
+| POST | `/api/expenses` | Create a record; `{ data: expense }`, 201 and `Location` header |
+| PUT | `/api/expenses/:id` | Update all mutable fields; `{ data: expense }` |
+| PATCH | `/api/expenses/:id` | Update supplied fields; `{ data: expense }` |
 | DELETE | `/api/expenses/:id` | Delete; 204 with empty body |
 
-Unsupported methods on a known route return 405 and an `Allow` header. Unknown routes return a JSON 404. Validation errors return 400 with a `details` array.
+Unsupported methods on a known route return 405 and an `Allow` header. Unknown routes return a JSON 404. Successful single-record responses use `{ data: expense }`; list responses use `{ count, data }`. Validation errors return 400 with a `details` array, and invalid JSON returns `{ error: { status: 400, message: "Invalid JSON in request body" } }`.
 
 ## Architecture
 
